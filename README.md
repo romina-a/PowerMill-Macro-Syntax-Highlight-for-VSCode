@@ -25,6 +25,18 @@ If you wish to develop with .NET, please use here.
     + while
     + message info
 
+## Build
+To build a VSIX:  
+```bash
+pnpm dlx @vscode/vsce package
+```
+
+alternatively using npm
+
+```
+npx @vscode/vsce package
+```
+
 ## Known Issues
 + The parameter at the time of function declaration does not syntax highlight correctly.
 
@@ -35,8 +47,9 @@ If you wish to develop with .NET, please use here.
 + Thank you [everyone in the forum](https://forums.autodesk.com/t5/powermill-forum/bd-p/280).
 
 
-## 日本語環境で使用する
-+ 日本語言語でマクロを作成する際、エンコード "Shift-JIS" にする必要があります。setting.jsonに以下を追記すると便利です。
+## 日本語環境で使用する (Using it in a Japanese environment)
++ 日本語言語でマクロを作成する際、エンコード "Shift-JIS" にする必要があります。setting.jsonに以下を追記すると便利です。 
++ When creating macros in Japanese, you need to use the `Shift-JIS` encoding. It's convevinent to add the following to `settings.json`  
 
 ``` json
     "files.associations": {

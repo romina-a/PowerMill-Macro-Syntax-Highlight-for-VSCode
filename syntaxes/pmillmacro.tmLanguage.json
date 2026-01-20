@@ -30,6 +30,9 @@
 		"Functions": {
 			"patterns": [
 				{
+					"comment": "",
+					"name": "meta.function.pmill",
+					"match": "^\\s*(function)\\s+((?:\\w|[+\\-<>/*&=.?!$%:@\\[\\]^{}~#|])+)",
 					"captures": {
 						"1": {
 							"name": "storage.type.function-type.pmill"
@@ -37,10 +40,7 @@
 						"2": {
 							"name": "entity.name.function.pmill"
 						}
-					},
-					"match": "^\\s*(function)\\s+((?:\\w|[+\\-<>/*&=.?!$%:@\\[\\]^{}~#|])+)",
-					"name": "meta.function.pmill",
-					"comment": ""
+					}
 				}
 			]
 		},
