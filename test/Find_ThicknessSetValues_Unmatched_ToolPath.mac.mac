@@ -1,14 +1,14 @@
 //pm2018 macro
 //Find_ThicknessSetValues_Unmatched_ToolPath.mac ver0.0.4
-//ÃŞÌ«ÙÄ [ºİÎß°ÈİÄ/c‚è‘ã] ‚ÆˆÙ‚È‚éİ’è‚ÌÂ°ÙÊß½–¼æ“¾
+//ï¿½ï¿½Ì«ï¿½ï¿½ [ï¿½ï¿½ï¿½ß°ï¿½ï¿½ï¿½/ï¿½cï¿½ï¿½ï¿½] ï¿½ÆˆÙ‚È‚ï¿½İ’ï¿½ï¿½Â°ï¿½ï¿½ß½ï¿½ï¿½ï¿½æ“¾
 //---------------------------------------------------------------------------------------------------
-//ver0.0.1-Š®¬
-//ver0.0.2-ºİÎß°ÈİÄÁª¯¸’Ç‰Á
-//ver0.0.3-model_components_thicknesssetŠÖ”g—p
-//               -GetCompMatchListŠÖ” •s‹ï‡C³
-//ver0.0.4-ThicknessSetValues-Mode‚Ñæ“¾•û–@•ÏX
-//               -ShowEditThicknessŠÖ” ’Ç‰Á
-//               -Surface DefaultsˆÈŠO‚ÌÂ°ÙÊß½‚Æ‚Ì”äŠr‰Â”\‚É
+//ver0.0.1-ï¿½ï¿½ï¿½ï¿½
+//ver0.0.2-ï¿½ï¿½ï¿½ß°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç‰ï¿½
+//ver0.0.3-model_components_thicknesssetï¿½Öï¿½ï¿½gï¿½p
+//               -GetCompMatchListï¿½Öï¿½ ï¿½sï¿½ï‡ï¿½Cï¿½ï¿½
+//ver0.0.4-ThicknessSetValues-Modeï¿½Ñæ“¾ï¿½ï¿½ï¿½@ï¿½ÏX
+//               -ShowEditThicknessï¿½Öï¿½ ï¿½Ç‰ï¿½
+//               -Surface Defaultsï¿½ÈŠOï¿½ï¿½Â°ï¿½ï¿½ß½ï¿½Æ‚Ì”ï¿½rï¿½Â”\ï¿½ï¿½
 //---------------------------------------------------------------------------------------------------
 //toolpath.XML
 //<menupage label="Find_ThicknessSetValues_Unmatched_ToolPath">
@@ -78,11 +78,11 @@ function main(string baseName) {
 	call ShowEditThickness($baseName)
 	
 	if length($baseName) < 1 {
-		//$msg = '[ÃŞÌ«ÙÄ]-[ºİÎß°ÈİÄ/c‚è‘ã] ‚ÆˆÙ‚È‚éİ’è‚ÌÂ°ÙÊß½‚ÍˆÈ‰º‚Ì‚à‚Ì‚Å‚·' + crlf
+		//$msg = '[ï¿½ï¿½Ì«ï¿½ï¿½]-[ï¿½ï¿½ï¿½ß°ï¿½ï¿½ï¿½/ï¿½cï¿½ï¿½ï¿½] ï¿½ÆˆÙ‚È‚ï¿½İ’ï¿½ï¿½Â°ï¿½ï¿½ß½ï¿½ÍˆÈ‰ï¿½ï¿½Ì‚ï¿½ï¿½Ì‚Å‚ï¿½' + crlf
 		$msg = '[Surface Defaults]-[Thickness Preferences] is a toolpath that does unmatch. ' + crlf
 		
 	} else {
-		//$msg = '[' + $baseName + ']-[ºİÎß°ÈİÄ/c‚è‘ã] ‚ÆˆÙ‚È‚éİ’è‚ÌÂ°ÙÊß½‚ÍˆÈ‰º‚Ì‚à‚Ì‚Å‚·' + crlf
+		//$msg = '[' + $baseName + ']-[ï¿½ï¿½ï¿½ß°ï¿½ï¿½ï¿½/ï¿½cï¿½ï¿½ï¿½] ï¿½ÆˆÙ‚È‚ï¿½İ’ï¿½ï¿½Â°ï¿½ï¿½ß½ï¿½ÍˆÈ‰ï¿½ï¿½Ì‚ï¿½ï¿½Ì‚Å‚ï¿½' + crlf
 		$msg = '[' + $baseName + ']-[Thickness Preferences] is a toolpath that does unmatch. ' + crlf
 	}	
 	call PushInfobox($msg)

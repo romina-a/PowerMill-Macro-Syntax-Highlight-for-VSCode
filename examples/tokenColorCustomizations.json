@@ -1,0 +1,34 @@
+{
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "name": "PowerMill Macro - types",
+        "scope": ["source.pmillmacro storage.type", "source.pmillmacro support.type"],
+        "settings": {
+          "foreground": "#4EC9B0"
+        }
+      },
+      {
+        "name": "PowerMill Macro - functions",
+        "scope": [
+          "source.pmillmacro entity.name.function",
+          "source.pmillmacro support.function"
+        ],
+        "settings": {
+          "foreground": "#DCDCAA"
+        }
+      },
+      {
+        "name": "PowerMill Macro - variables",
+        "scope": [
+          "source.pmillmacro variable.other",
+          "source.pmillmacro variable.other.dollar"
+        ],
+        "settings": {
+          "foreground": "#9CDCFE"
+        }
+      }
+    ]
+  }
+}
+

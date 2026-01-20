@@ -4,7 +4,7 @@
     "publisher": "exco",
     "displayName": "PowerMill Macro Syntax Highlight",
     "description": "PowerMill Macro Syntax Highlight for VSCode",
-    "version": "0.0.2-dev.1",
+    "version": "0.0.2-dev.2",
     "license": "MIT",
     "repository": {
         "type": "git",
