@@ -5,25 +5,25 @@
 	"comment": "",
 	"patterns": [
 		{
-			"include": "#Functions"
-		},
-		{
-			"include": "#Keywords"
+			"include": "#Comments"
 		},
 		{
 			"include": "#Strings"
 		},
 		{
-			"include": "#Constants"
-		},
-		{
-			"include": "#Comments"
+			"include": "#Functions"
 		},
 		{
 			"include": "#Supports"
 		},
 		{
+			"include": "#Constants"
+		},
+		{
 			"include": "#Variables"
+		},
+		{
+			"include": "#Keywords"
 		}
 	],
 	"repository": {
@@ -35,7 +35,7 @@
 					"match": "^\\s*(function)\\s+((?:\\w|[+\\-<>/*&=.?!$%:@\\[\\]^{}~#|])+)",
 					"captures": {
 						"1": {
-							"name": "storage.type.function-type.pmill"
+							"name": "storage.type.function.pmill"
 						},
 						"2": {
 							"name": "entity.name.function.pmill"
@@ -149,24 +149,10 @@
 			]
 		},
 		"Comments": {
-			"name": "meta.comment",
-			"begin": "(^[ \\t]+)?(?=//)",
-			"beginCaptures": {
-				"1": {
-					"name": "punctuation.whitespace.comment.leading.pmill"
-				}
-			},
-			"end": "(?!\\G)",
 			"patterns": [
 				{
-					"begin": "//",
-					"beginCaptures": {
-						"0": {
-							"name": "punctuation.definition.comment.pmill"
-						}
-					},
-					"end": "\\n",
-					"name": "comment.line.apostrophe.pmill"
+					"name": "comment.line.double-slash.pmill",
+					"match": "//.*$"
 				}
 			]
 		},
@@ -194,7 +180,7 @@
 				"function": {
 					"patterns": [
 						{
-							"name": "storage.type.function.tigonometric.pmill",
+							"name": "support.function.trigonometric.pmill",
 							"match": "(?i:\\b(sin|cos|tan|asin|acos|atan|atan2)\\b)"
 						},
 						{

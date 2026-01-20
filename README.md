@@ -44,6 +44,8 @@ npx @vscode/vsce package
 + MIT
 
 ## Acknowledgments
+
++ This is a copy of the original grammar by Kantoku [github](https://github.com/kantoku-code/PowerMill-Macro-Syntax-Highlight-for-VSCode.git)  
 + Thank you [everyone in the forum](https://forums.autodesk.com/t5/powermill-forum/bd-p/280).
 
 

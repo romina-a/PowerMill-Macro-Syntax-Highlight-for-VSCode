@@ -1,14 +1,14 @@
 {
     "packageManager": "pnpm@10.28.1",
     "name": "powermill-macro",
-    "publisher": "kantoku",
+    "publisher": "exco",
     "displayName": "PowerMill Macro Syntax Highlight",
     "description": "PowerMill Macro Syntax Highlight for VSCode",
     "version": "0.0.2-dev.1",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/kantoku-code/PowerMill-Macro-Syntax-Highlight-for-VSCode.git"
+        "url": "https://github.com/romina-a/PowerMill-Macro-Syntax-Highlight-for-VSCode.git"
     },
     "engines": {
         "vscode": "^1.80.0"

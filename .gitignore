@@ -1,2 +1,7 @@
 /Packed/*
 /Packed/
+
+# Ignore all VSIX files
+*.vsix
+# But keep this one specific file
+!/powermill-macro-0.0.1.vsix
