@@ -4,7 +4,7 @@
     "publisher": "exco",
     "displayName": "PowerMill Macro Syntax Highlight",
     "description": "PowerMill Macro Syntax Highlight for VSCode",
-    "version": "0.0.2-dev.2",
+    "version": "0.0.2-dev.6",
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -16,26 +16,41 @@
     "categories": [
         "Programming Languages"
     ],
-	"icon": "images/icon.png",
-	"keywords": [
-		"powermill",
-		"autodesk"
-	],
+    "icon": "images/icon.png",
+    "keywords": [
+        "powermill",
+        "autodesk"
+    ],
     "contributes": {
-        "languages": [{
-            "id": "pmillmacro",
-            "aliases": ["PowerMill Macro", "pmillmacro"],
-            "extensions": [".mac",".inc"],
-            "configuration": "./language-configuration.json"
-        }],
-        "grammars": [{
-            "language": "pmillmacro",
-            "scopeName": "source.pmillmacro",
-            "path": "./syntaxes/pmillmacro.tmLanguage.json"
-        }],
-		"snippets": [{
-			"language": "pmillmacro",
-			"path": "./snippets/pmillmacro.json"
-		}]
+        "languages": [
+            {
+                "id": "pmillmacro",
+                "aliases": [
+                    "PowerMill Macro",
+                    "pmillmacro"
+                ],
+                "extensions": [
+                    ".mac",
+                    ".inc"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "pmillmacro",
+                "scopeName": "source.pmillmacro",
+                "path": "./syntaxes/pmillmacro.tmLanguage.json"
+            }
+        ],
+        "snippets": [
+            {
+                "language": "pmillmacro",
+                "path": "./snippets/pmillmacro.json"
+            }
+        ]
+    },
+    "devDependencies": {
+        "vscode-oniguruma": "^2.0.1"
     }
 }

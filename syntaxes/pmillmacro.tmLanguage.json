@@ -2,7 +2,6 @@
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "pmillmacro",
 	"scopeName": "source.pmillmacro",
-	"comment": "",
 	"patterns": [
 		{
 			"include": "#Comments"
@@ -11,7 +10,13 @@
 			"include": "#Strings"
 		},
 		{
-			"include": "#Functions"
+			"include": "#FunctionDefinitions"
+		},
+		{
+			"include": "#FunctionCalls"
+		},
+		{
+			"include": "#Commands"
 		},
 		{
 			"include": "#Supports"
@@ -20,76 +25,33 @@
 			"include": "#Constants"
 		},
 		{
-			"include": "#Variables"
+			"include": "#Keywords"
 		},
 		{
-			"include": "#Keywords"
+			"include": "#Variables"
 		}
 	],
 	"repository": {
-		"Functions": {
+		"Comments": {
 			"patterns": [
 				{
-					"comment": "",
-					"name": "meta.function.pmill",
-					"match": "^\\s*(function)\\s+((?:\\w|[+\\-<>/*&=.?!$%:@\\[\\]^{}~#|])+)",
-					"captures": {
-						"1": {
-							"name": "storage.type.function.pmill"
-						},
-						"2": {
-							"name": "entity.name.function.pmill"
+					"name": "comment.line.double-slash.pmill",
+					"match": "//.*$"
+				},
+				{
+					"name": "comment.block.pmill",
+					"begin": "/\\*",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.comment.begin.pmill"
+						}
+					},
+					"end": "\\*/",
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.comment.end.pmill"
 						}
 					}
-				}
-			]
-		},
-		"Keywords": {
-			"patterns": [
-				{
-					"comment": "()",
-                    "name": "keyword.control.pmill",
-                    "match": "(\\(|\\))"
-                },
-				{
-					"comment": "{}",
-					"name": "keyword.control.pmill",
-					"match": "(\\{|\\})"
-				},
-				{
-					"comment": "[]",
-					"name": "keyword.control.pmill",
-					"match": "(\\[|\\])"
-				},
-				{
-					"comment": "operator",
-					"name": "keyword.pmill",
-					"match": "(?<=\\(|\\s|^)(\\+|-|\\*|/|%|^|<|<=|>|>=|==|!=|=|LT|LE|GT|GE|EQ|NE|and|not|or|xor)\\s"
-				},
-				{
-					"comment": "operator !",
-					"name": "keyword.pmill",
-					"match": "(!)(\\S+)",
-					"captures": {
-						"1": {
-							"name": "keyword.pmill"
-						}
-					}
-				},
-				{
-					"comment": "control",
-					"name": "keyword.control.pmill",
-					"match": "(?i:\\b(do|while|if|switch|else|elseif|case|foreach|in|break|continue|return|default)\\b)"
-				},
-				{
-					"comment": "io",
-					"name": "keyword.control.pmill",
-					"match": "(?i:\\b(file|open|close|write|read|for|append|as|to|tracefile)\\b)"
-				},
-				{
-					"comment": "other",
-					"name": "keyword.control.pmill",
-					"match": "(?i:\\b(call|macro|include|print|print par|edit par|docommand|abort)\\b)"
 				}
 			]
 		},
@@ -142,17 +104,76 @@
 					"match": "\\b(([0-9]+\\.?[0-9]*)|([0-9]+\\.?[0-9]*)((e|E)(\\+|-)?[0-9]+)?)\\b"
 				},
 				{
-					"comment":"language",
+					"comment": "language",
 					"name": "constant.language.pmill",
-					"match": "(?i:\\s*\\b(false|true|crlf)\\b)"
+					"match": "(?i:\\b(false|true|crlf|pi|e)\\b)"
 				}
 			]
 		},
-		"Comments": {
+		"Variables": {
 			"patterns": [
 				{
-					"name": "comment.line.double-slash.pmill",
-					"match": "//.*$"
+					"include": "#var-other-dollar"
+				},
+				{
+					"include": "#var-other"
+				}
+			]
+		},
+		"var-other": {
+			"name": "variable.other.pmill",
+			"comment": "identifier (excluding keywords/types/commands); avoid invalid variable-length lookbehinds",
+			"match": "(?i:\\b(?!do\\b|while\\b|if\\b|switch\\b|else\\b|elseif\\b|case\\b|foreach\\b|in\\b|break\\b|continue\\b|return\\b|default\\b|function\\b|call\\b|output\\b|int\\b|real\\b|bool\\b|string\\b|entity\\b|object\\b|list\\b|array\\b|false\\b|true\\b|crlf\\b|pi\\b|e\\b|activate\\b|clock\\b|delete\\b|dialog\\b|docommand\\b|echo\\b|edit\\b|eval\\b|exit\\b|file\\b|form\\b|graphics\\b|import\\b|include\\b|infobox\\b|input\\b|macro\\b|message\\b|par\\b|print\\b|query\\b|tracefile\\b|yes\\b|no\\b)([a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*)\\b)(?!\\s*(?:\\(|\\.))"
+		},
+		"var-other-dollar": {
+			"match": "(\\$)[a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*\\b",
+			"name": "variable.other.dollar.pmill",
+			"captures": {
+				"1": {
+					"name": "punctuation.definition.variable.pmill"
+				}
+			}
+		},
+		"Keywords": {
+			"patterns": [
+				{
+					"comment": "()",
+					"name": "punctuation.section.parens.pmill",
+					"match": "(\\(|\\))"
+				},
+				{
+					"comment": "{}",
+					"name": "punctuation.section.braces.pmill",
+					"match": "(\\{|\\})"
+				},
+				{
+					"comment": "[]",
+					"name": "punctuation.section.brackets.pmill",
+					"match": "(\\[|\\])"
+				},
+				{
+					"comment": "avoid variable-length lookbehind: match optional prefix char and capture operator",
+					"match": "(?i)(^|[\\s(])((?:\\+|-|\\*|/|%|\\^|<=|>=|==|!=|<|>|=|LT|LE|GT|GE|EQ|NE|and|not|or|xor))\\b",
+					"captures": {
+						"2": {
+							"name": "keyword.operator.pmill"
+						}
+					}
+				},
+				{
+					"comment": "operator !prefix",
+					"name": "keyword.operator.pmill",
+					"match": "(!)(\\S+)",
+					"captures": {
+						"1": {
+							"name": "keyword.operator.pmill"
+						}
+					}
+				},
+				{
+					"comment": "control",
+					"name": "keyword.control.pmill",
+					"match": "(?i:\\b(do|while|if|switch|else|elseif|case|foreach|in|break|continue|return|default)\\b)"
 				}
 			]
 		},
@@ -169,16 +190,6 @@
 				}
 			]
 		},
-		"Variables": {
-			"patterns": [
-				{
-					"include": "#var-other"
-				},
-				{
-					"include": "#var-other-dollar"
-				}
-			]
-		},
 		"type": {
 			"match": "(?i:\\b(int|real|bool|string|entity|object)\\b)",
 			"name": "storage.type.pmill"
@@ -191,158 +202,243 @@
 			"patterns": [
 				{
 					"name": "support.function.trigonometric.pmill",
-					"match": "(?i:\\b(sin|cos|tan|asin|acos|atan|atan2)\\b)"
+					"match": "(?i:\\b(sin|cos|tan|asin|acos|atan|atan2)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.general-math.pmill",
-					"match": "(?i:\\b(exp|ln|log|sqrt|abs|sign|compare)\\b)"
+					"match": "(?i:\\b(exp|ln|log|sqrt|abs|sign|compare)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.string.pmill",
-					"match": "(?i:\\b(length|position|replace|substring|ucase|lcase|ltrim|rtrim|trim|tokens|evaluate|sanitize|strip_new_lines|map_key)\\b)"
+					"match": "(?i:\\b(length|position|replace|substring|ucase|lcase|ltrim|rtrim|trim|tokens|evaluate|sanitize|strip_new_lines|map_key)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.colour.pmill",
-					"match": "(?i:\\b(get_colour_index|get_entity_colour)\\b)"
+					"match": "(?i:\\b(get_colour_index|get_entity_colour)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.entity.pmill",
-					"match": "(?i:\\b(new_entity_name|entity_exists|toolpath_cut_limits|limits|limits_workplane_rel|segments|stockmodel_visible_volume|toolpath_component_count|level_entity|boundary_entirely_contains_toolpath|num_toolpath_segments_inside_boundary|num_toolpath_segments_outside_boundary|min_cutting_toolaxis_elevation_degrees|max_cutting_toolaxis_elevation_degrees|max_cutting_toolaxis_elevation_change_degrees|feedrate_found_in_range|check_toolpath_start_point_block|number_toolpath_components|segment_has_leadin|segment_has_leadout|component_has_colliding_sections|component_number_of_colliding_sections|component_get_colliding_section|widget|strategy_widget|selected_list_rows|checked_list_rows|list_cell_value|list_num_rows)\\b)"
+					"match": "(?i:\\b(new_entity_name|entity_exists|toolpath_cut_limits|limits|limits_workplane_rel|segments|stockmodel_visible_volume|toolpath_component_count|level_entity|boundary_entirely_contains_toolpath|num_toolpath_segments_inside_boundary|num_toolpath_segments_outside_boundary|min_cutting_toolaxis_elevation_degrees|max_cutting_toolaxis_elevation_degrees|max_cutting_toolaxis_elevation_change_degrees|feedrate_found_in_range|check_toolpath_start_point_block|number_toolpath_components|segment_has_leadin|segment_has_leadout|component_has_colliding_sections|component_number_of_colliding_sections|component_get_colliding_section|widget|strategy_widget|selected_list_rows|checked_list_rows|list_cell_value|list_num_rows)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.object.pmill",
-					"match": "(?i:\\b(get_typename)\\b)"
+					"match": "(?i:\\b(get_typename)\\b)(?=\\s*\\()"
 				},
 				{
-					"name": "support.function.squence.pmill",
-					"match": "(?i:\\b(make_sequence|next_in_sequence)\\b)"
+					"name": "support.function.sequence.pmill",
+					"match": "(?i:\\b(make_sequence|next_in_sequence)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.ncprogram-parameter.pmill",
-					"match": "(?i:\\b(number_nctoolpaths|number_nctools|list_nctools|nctoolpath_fixtureoffset)\\b)"
+					"match": "(?i:\\b(number_nctoolpaths|number_nctools|list_nctools|nctoolpath_fixtureoffset)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.model-components.pmill",
-					"match": "(?i:\\b(model_components_thicknessset|smart_models|smart_levels|smart_colours|select_components|deselect_components|number_selected)\\b)"
+					"match": "(?i:\\b(model_components_thicknessset|smart_models|smart_levels|smart_colours|select_components|deselect_components|number_selected)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.toolpath-point-parameter.pmill",
-					"match": "(?i:\\b(closest_point_on_toolpath|closest_point_on_toolpath|segment_point_count|segment_get_length|segment_get_point|segment_get_point_at_distance|segment_create_point_at_distance|point_parameters|point_add_parameter|point_remove_parameters)\\b)"
+					"match": "(?i:\\b(closest_point_on_toolpath|segment_point_count|segment_get_length|segment_get_point|segment_get_point_at_distance|segment_create_point_at_distance|point_parameters|point_add_parameter|point_remove_parameters)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.machine-tool.pmill",
-					"match": "(?i:\\b(machine|machine_axis|machine_axis)\\b)"
+					"match": "(?i:\\b(machine|machine_axis)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.simulation.pmill",
-					"match": "(?i:\\b(simulation_location|turned_model_drawn|tool_drawn_colliding|simulation_issues|dmc_collision_state)\\b)"
+					"match": "(?i:\\b(simulation_location|turned_model_drawn|tool_drawn_colliding|simulation_issues|dmc_collision_state)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.issue.pmill",
-					"match": "(?i:\\b(issues_of_type|collisions_involving|collisions_between|tool_tip_position|tool_centre_position|tool_axis_direction|gauge_face_position|orientation_vector_direction)\\b)"
+					"match": "(?i:\\b(issues_of_type|collisions_involving|collisions_between|tool_tip_position|tool_centre_position|tool_axis_direction|gauge_face_position|orientation_vector_direction)\\b)(?=\\s*\\()"
 				},
 				{
-					"name": "support.function.folder&pathname.pmill",
-					"match": "(?i:\\b(pathname|dirname|basename|project_pathname|macro_path|get_folders|get_entity_folders|active_folder|folder_exists|executable_path)\\b)"
+					"name": "support.function.folder-pathname.pmill",
+					"match": "(?i:\\b(pathname|dirname|basename|project_pathname|macro_path|get_folders|get_entity_folders|active_folder|folder_exists|executable_path)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.list-creation.pmill",
-					"match": "(?i:\\b(components|fill|folder|entity_folder|extract|filter|apply|flatten|join|add_first|remove_first|add_last|remove_last|remove_duplicates|remove|set_union|intersection|subtract|explorer_selected_entities)\\b)"
+					"match": "(?i:\\b(components|fill|folder|entity_folder|extract|filter|apply|flatten|join|add_first|remove_first|add_last|remove_last|remove_duplicates|remove|set_union|intersection|subtract|explorer_selected_entities)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.list-handling.pmill",
-					"match": "(?i:\\b(sort|reverse)\\b)"
+					"match": "(?i:\\b(sort|reverse)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.dictionary.pmill",
-					"match": "(?i:\\b(dict_set_value)\\b)"
+					"match": "(?i:\\b(dict_set_value)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.file.pmill",
-					"match": "(?i:\\b(list_files|pwd|home|file_exists|dir_exists|project_modified|project_locked|project_readonly)\\b)"
+					"match": "(?i:\\b(list_files|pwd|home|file_exists|dir_exists|project_modified|project_locked|project_readonly)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.type-conversion.pmill",
-					"match": "(?i:\\b(int|real|bool|string)\\b)"
+					"match": "(?i:\\b(int|real|bool|string)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.conditional.pmill",
-					"match": "(?i:\\b(select)\\b)"
+					"match": "(?i:\\b(select)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.parameter.pmill",
-					"match": "(?i:\\b(active|locked|error|size|is_empty|member|values|state_active|to_xml|parent)\\b)"
+					"match": "(?i:\\b(active|locked|error|size|is_empty|member|values|state_active|to_xml|parent)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.statistical.pmill",
-					"match": "(?i:\\b(max|min|mean)\\b)"
+					"match": "(?i:\\b(max|min|mean)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.formatting.pmill",
-					"match": "(?i:\\b(round|convert|translate|desc)\\b)"
+					"match": "(?i:\\b(round|convert|translate|desc)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.vector.pmill",
-					"match": "(?i:\\b(set_vector|unit|length|angle|apparent_angle|normal|parallel|azimuth|elevation|vector_to_world)\\b)"
+					"match": "(?i:\\b(set_vector|unit|angle|apparent_angle|normal|parallel|azimuth|elevation|vector_to_world)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.point.pmill",
-					"match": "(?i:\\b(set_point|distance|point_to_world|point_to_work)\\b)"
+					"match": "(?i:\\b(set_point|distance|point_to_world|point_to_work)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.workplane.pmill",
-					"match": "(?i:\\b(set_workplane|geometry_equal)\\b)"
+					"match": "(?i:\\b(set_workplane|geometry_equal)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.tool.pmill",
-					"match": "(?i:\\b(geometry_equal|gauge_length|stepdown_from_tool|stepover_from_tool)\\b)"
+					"match": "(?i:\\b(gauge_length|stepdown_from_tool|stepover_from_tool)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.plugins.pmill",
-					"match": "(?i:\\b(plugin_value)\\b)"
+					"match": "(?i:\\b(plugin_value)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.user-information.pmill",
-					"match": "(?i:\\b(user_id)\\b)"
+					"match": "(?i:\\b(user_id)\\b)(?=\\s*\\()"
 				},
 				{
-					"name": "support.function.date&time.pmill",
-					"match": "(?i:\\b(time|local_time|utc_time|time_to_string)\\b)"
+					"name": "support.function.date-time.pmill",
+					"match": "(?i:\\b(time|local_time|utc_time|time_to_string)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.user-interface.pmill",
-					"match": "(?i:\\b(ribbon_is_minimised|ribbon_active_tab|ribbon_visible_tabs|ribbon_styles|ribbon_has_minimize_button)\\b)"
+					"match": "(?i:\\b(ribbon_is_minimised|ribbon_active_tab|ribbon_visible_tabs|ribbon_styles|ribbon_has_minimize_button)\\b)(?=\\s*\\()"
 				},
 				{
 					"name": "support.function.debug.pmill",
-					"match": "(?i:\\b(memory_state)\\b)"
-				},
-				{
-					"name": "support.function.dialog.pmill",
-					"match": "(?i:\\b(message info|message warn|message error|infobox|query|input|input entity|input entity multiple|input choice|input choice multiple|fileselect|macro pause)\\b)"
-				},
-				{
-					"name": "support.function.dialog-control.pmill",
-					"match": "(?i:\\b(graphics lock|graphics unlock|dialog message on|dialog message off|dialog error on|dialog error off|ECHO ON DCPDEBUG TRACE COMMAND ACCEPT|ECHO OFF DCPDEBUG UNTRACE COMMAND ACCEPT)\\b)"
-				},
-				{
-					"name": "support.function.explorer-selected.pmill",
-					"match": "(?i:\\b(powermill.Status.MultipleSelection.Last|powermill.Status.MultipleSelection.Count|powermill.Status.MultipleSelection.Total|powermill.Status.MultipleSelection.First)\\b)"
+					"match": "(?i:\\b(memory_state)\\b)(?=\\s*\\()"
 				}
 			]
 		},
-		"var-other": {
-			"name": "variable.other.pmill",
-			"match": "(?i:((?<=(\\+|=|-|\\&|\\\\|/|<|>|\\(|,))\\s*\\b([a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*?)\\b(?!(\\(|\\.))|\\b([a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*?)\\b(?=\\s*(\\+|=|-|\\&|\\\\|/|<|>|\\(|\\)))))"
-		},
-		"var-other-dollar": {
-			"match": "(\\$)[a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*?\\b\\s*",
-			"name": "variable.other.dollar.pmill",
-			"captures": {
-				"1": {
-					"name": "punctuation.definition.variable.pmill"
+		"FunctionDefinitions": {
+			"patterns": [
+				{
+					"comment": "function <name>(...)",
+					"name": "meta.function.definition.pmill",
+					"begin": "(?i)^\\s*(function)\\s+([a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*)\\s*(\\()",
+					"beginCaptures": {
+						"1": {
+							"name": "storage.type.function.pmill"
+						},
+						"2": {
+							"name": "entity.name.function.pmill"
+						},
+						"3": {
+							"name": "punctuation.section.parameters.begin.pmill"
+						}
+					},
+					"end": "(\\))",
+					"endCaptures": {
+						"1": {
+							"name": "punctuation.section.parameters.end.pmill"
+						}
+					},
+					"patterns": [
+						{
+							"name": "storage.modifier.pmill",
+							"match": "(?i:\\boutput\\b)"
+						},
+						{
+							"include": "#type"
+						},
+						{
+							"include": "#collection"
+						},
+						{
+							"name": "variable.parameter.pmill",
+							"match": "\\b[a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*\\b"
+						},
+						{
+							"name": "punctuation.separator.parameter.pmill",
+							"match": ","
+						},
+						{
+							"include": "#Comments"
+						},
+						{
+							"include": "#Strings"
+						}
+					]
 				}
-			}
+			]
+		},
+		"FunctionCalls": {
+			"patterns": [
+				{
+					"comment": "call <name>(...)",
+					"name": "meta.function.call.pmill",
+					"match": "(?i:^\\s*(call)\\s+([a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*)\\b(?=\\s*\\())",
+					"captures": {
+						"1": {
+							"name": "keyword.control.pmill"
+						},
+						"2": {
+							"name": "entity.name.function.pmill"
+						}
+					}
+				}
+			]
+		},
+		"Commands": {
+			"patterns": [
+				{
+					"comment": "command line (keyword-ish commands), anchored to statement start",
+					"name": "meta.command.pmill",
+					"begin": "(?i:^\\s*(activate|clock|delete|dialog|docommand|echo|edit|eval|exit|file|form|graphics|import|include|infobox|input|macro|message|par|print|query|tracefile|yes|no)\\b)",
+					"beginCaptures": {
+						"1": {
+							"name": "keyword.other.command.verb.pmill"
+						}
+					},
+					"end": "$",
+					"patterns": [
+						{
+							"name": "keyword.other.command.verb.pmill",
+							"match": "(?i:\\b(activate|clock|delete|dialog|docommand|echo|edit|eval|exit|file|form|graphics|import|include|infobox|input|macro|message|par|print|query|tracefile)\\b)"
+						},
+						{
+							"name": "keyword.other.command.modifier.pmill",
+							"match": "(?i:\\b(abort|info|warn|error|on|off|lock|unlock|open|close|read|write|append|clear|format|new|style|reset|for|as|to|from|quit|cancel|accept|reapplyfromgui|fromentity|calculate|trace|untrace|command|dcpdebug)\\b)"
+						},
+						{
+							"name": "keyword.other.command.noun.pmill",
+							"match": "(?i:\\b(featureset|workplane|template|entity|toolpath|thickness|tab|default|components|surfaces|strategyselector|toolpathimport|thicknesssetvalues)\\b)"
+						},
+						{
+							"include": "#Strings"
+						},
+						{
+							"include": "#Constants"
+						},
+						{
+							"include": "#Variables"
+						},
+						{
+							"include": "#Keywords"
+						}
+					]
+				}
+			]
 		}
 	}
 }

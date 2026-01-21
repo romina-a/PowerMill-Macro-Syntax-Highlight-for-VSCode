@@ -5,3 +5,19 @@
 *.vsix
 # But keep this one specific file
 !/powermill-macro-0.0.1.vsix
+
+# Dependencies
+node_modules/
+
+# pnpm
+.pnpm-store/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

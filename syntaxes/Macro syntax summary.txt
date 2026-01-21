@@ -1,0 +1,93 @@
+Macro syntax summary
+
+lets rewrite the grammar, 
+
+I want to highlight the following:
+1. constant values
+2. type definitions (int, real, etc)
+3. the control statements 
+4. keywordish-commands (just the words that are kind of keywords, a list to add to)
+5. the builtin function names in function calls calling builtin fucntions
+6. function definition and function calls (the function name be the same color in def and call, and different from but close to builtin functions [so something has to overwrite something?]
+
+
+
+NOTES:
+* the macro language is case insensitive, so int = Int = inT
+* if you want to evaluate an expression you do ${expression} or can sometoimes do = {expression}
+* value assignment lines start with $ e.g. $vairable = 5, otherwise the line is parsed as a command and will fail.
+
+DETAILS
+
+1. constatnt values: numbers and strings: single quoted or double quoted in one line, plust the following builtin constants:
+pi e true false crlf
+
+2. types
+int, real, string, bool, entity, object
+
+3. control statements and loops 
+opening bracket must be in the same line as if, else, while, do, etc. 
+closing bracket sometimes can be in the same line as the last command, but let's if we can force it to have a new line to prevent parsing errors
+else and elseif and while (in do while) must be on the same line as the closing bracket of the previous statement
+if <condition> {
+    <commands>
+}
+
+if <condition> {
+    <commands>
+} else {
+
+}
+
+if <condition> {
+    <commands>
+} elseif <condition> {
+    <commands>
+} else {
+
+}
+
+while <condition> {
+    <commands>
+}
+
+do {
+
+} while <condition>
+
+foreach <name> in <sequence> {
+    <commands>
+}
+
+switch <variable> {
+    case (<constant>)
+        <commands>
+    break [optional]
+    case (<constant)
+        <commands>
+    break [optional]
+    ...
+    default
+        <commands>
+}
+
+4. keywordish commands
+We have these keywordish commands such as
+INPUT, QUERY, EDIT, PAR, EVAL, MESSAGE INFO, MESSAGE ERROR, MESSAGE WARN, RETURN, DOCOMMAND, CALL, INCLUDE
+I don't know what I want to do exactly, for now we just assign a name to them and color them? I keep adding to them
+
+5. Builtin functions:
+look at @syntaxes/pmillmacro.tmLanguage-initial.json:190-333 
+These are predefined functions' names, you would call them like this
+funtionname(inputs)
+so in these patterns I think we are missing the paranthesis, can we add them? and then add the functions to the empty grammar file Ihave?
+
+6. function definition and function calls
+
+custom function definition syntax is
+Function <functionname>(output? <type> <name>, output? <type> <name>, ...){
+    <commands>
+}
+
+function call syntax is 
+call <functionname>(<inputs>)
